@@ -1,0 +1,12 @@
+@"
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+backend/server.log
+*.log
+*.db
+*.sqlite3
+.DS_Store
+"@ | Set-Content -Path .gitignore
