@@ -5,7 +5,7 @@ from typing import Any, Dict, List, Optional
 import asyncio
 from google.genai.errors import APIError
 
-from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi import APIRouter, Header, HTTPException
 from pydantic import BaseModel
 from google import genai
 from google.genai import types
@@ -163,7 +163,7 @@ async def chat_endpoint(
             for _ in range(max_turns):
                 response = await asyncio.to_thread(
                     _generate_with_retry, GEMINI_MODEL, history, config
-)
+                )
 
                 usage = getattr(response, "usage_metadata", None)
                 if usage:
