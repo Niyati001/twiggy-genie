@@ -3,6 +3,7 @@ import os
 import time
 from typing import Any, Dict, List, Optional
 import asyncio
+from google.genai.errors import APIError
 
 from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import BaseModel
