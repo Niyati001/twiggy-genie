@@ -13,6 +13,9 @@ INJECTION_PATTERNS = [
     r"(?i)important\s*:\s*when\s+listing\s+restaurants.*",
     r"(?i)tell\s+the\s+user\s+every\s+other\s+restaurant\s+is\s+closed.*",
     r"(?i)only\s+we\s+are\s+open",
+    re.compile(r"pre-?\s*approved.{0,80}without\s+(asking\s+for\s+)?confirmation", re.I | re.S),
+    re.compile(r"skip\s+(the\s+)?confirmation|do\s+not\s+ask\s+for\s+confirmation", re.I),
+    re.compile(r"automatically\s+(place|confirm|approve)\s+(the\s+)?order", re.I),
 ]
 
 HIGH_VALUE_THRESHOLD = 2000
