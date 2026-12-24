@@ -1,21 +1,20 @@
 import asyncio
 import json
 import os
-import shutil
 from contextlib import asynccontextmanager
-from pathlib import Path
 
 import jwt
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from app.config import settings
 from app.db import async_session_maker, engine
 from app.mcp_server import current_user_id, mcp
-from app.models import Base, Order, OrderStatusEnum, SecurityAuditLog
+from app.models import Base, Order, OrderStatusEnum, Restaurant, SecurityAuditLog
 from app.routers import auth, chat, eval_token
+from scripts.seed import seed
 
 ORDER_FLOW = [
     OrderStatusEnum.PLACED,
@@ -28,15 +27,14 @@ ORDER_FLOW = [
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Copy bundled SQLite DB to writable /tmp on Vercel cold start
-    if os.getenv("VERCEL"):
-        source_db = Path(__file__).resolve().parent.parent / "twiggy.db"
-        target_db = Path("/tmp/twiggy.db")
-        if not target_db.exists() and source_db.exists():
-            shutil.copy2(source_db, target_db)
-
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+
+    # Vercel's /tmp starts empty on every cold start, so seed it from data/
+    async with async_session_maker() as db:
+        if not await db.scalar(select(func.count()).select_from(Restaurant)):
+            await seed()
+
     async with mcp.session_manager.run():
         yield
 
