@@ -30,6 +30,7 @@ from mcp.server.transport_security import TransportSecuritySettings
 mcp = FastMCP(
     "twiggy-genie",
     stateless_http=True,
+    streamable_http_path="/",
     transport_security=TransportSecuritySettings(
         enable_dns_rebinding_protection=False,
     ),
