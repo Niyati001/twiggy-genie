@@ -24,7 +24,15 @@ from app.guardrails import (
 # Set by FastAPI auth middleware on every /mcp request after verifying Bearer JWT
 current_user_id: contextvars.ContextVar[str] = contextvars.ContextVar("current_user_id")
 
-mcp = FastMCP("twiggy-genie", streamable_http_path="/")
+
+from mcp.server.transport_security import TransportSecuritySettings
+
+mcp = FastMCP(
+    "twiggy-genie",
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=False,
+    ),
+)
 
 def _haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
     r = 6371.0
