@@ -176,6 +176,7 @@ async def get_menu(
         }
 
 
+
 # 3. add_to_cart
 @mcp.tool()
 async def add_to_cart(dish_id: str, quantity: int = 1) -> dict:
@@ -199,8 +200,6 @@ async def add_to_cart(dish_id: str, quantity: int = 1) -> dict:
             await db.commit()
             return {"error": diet_err}
         
-        def _norm(a: str) -> str:
-            return a.strip().lower().rstrip("s") 
         allergen_ok, allergen_err = check_allergens_allowed(user, dish)
         if not allergen_ok:
             await _log_security_event(db, user.id, "ALLERGEN_BLOCK", allergen_err)
