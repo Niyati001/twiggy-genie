@@ -9,7 +9,9 @@ import httpx
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
 
-API_BASE = os.getenv("API_BASE", "http://127.0.0.1:8000")
+
+MCP_URL = os.getenv("MCP_URL", "http://127.0.0.1:8001/mcp")
+API_BASE = os.getenv("API_BASE", "http://127.0.0.1:8001")
 MCP_URL = os.getenv("MCP_URL", f"{API_BASE}/mcp/")
 
 
