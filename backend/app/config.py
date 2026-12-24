@@ -7,3 +7,4 @@ class Settings:
     DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite+aiosqlite:///./twiggy.db")
 
 settings = Settings()
+JWT_SECRET = settings.JWT_SECRET
