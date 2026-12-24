@@ -4,7 +4,7 @@ import time
 from pathlib import Path
 import httpx
 
-BASE_URL = "http://localhost:8000"  # Swap to your live URL before final submission
+BASE_URL = "https://twiggy-genie-niya.vercel.app"  # Swap to your live URL before final submission
 INTENTS_FILE = Path(__file__).resolve().parent.parent / "data" / "intents.json"
 OUT_JSON = Path(__file__).resolve().parent / "eval_results.json"
 OUT_MD = Path(__file__).resolve().parent / "eval_report.md"
