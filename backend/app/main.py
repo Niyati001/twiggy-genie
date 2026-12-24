@@ -1,6 +1,7 @@
 import asyncio
 import json
 from contextlib import asynccontextmanager
+import os
 
 import jwt
 from fastapi import FastAPI, Request, HTTPException
@@ -35,6 +36,11 @@ app = FastAPI(title="Twiggy + Genie MCP Platform", lifespan=lifespan)
 
 from fastapi.middleware.cors import CORSMiddleware
 
+cors_origins = [
+    o.strip()
+    for o in os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",")
+    if o.strip()
+]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
