@@ -7,7 +7,7 @@ from typing import List, Literal, Optional
 import jwt
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.config import JWT_SECRET
@@ -24,7 +24,7 @@ TOKEN_TTL_HOURS = 6
 # ---------- Schemas ----------
 
 class SignupRequest(BaseModel):
-    email: EmailStr
+    email: str
     password: str = Field(min_length=6)
     address: str = Field(min_length=3)
     city: str = "Bengaluru"
@@ -34,7 +34,7 @@ class SignupRequest(BaseModel):
 
 
 class LoginRequest(BaseModel):
-    email: EmailStr
+    email: str
     password: str
 
 
