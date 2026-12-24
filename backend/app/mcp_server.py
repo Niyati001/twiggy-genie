@@ -27,6 +27,7 @@ current_user_id: contextvars.ContextVar[str] = contextvars.ContextVar("current_u
 
 from mcp.server.transport_security import TransportSecuritySettings
 
+
 mcp = FastMCP(
     "twiggy-genie",
     stateless_http=True,
@@ -35,6 +36,7 @@ mcp = FastMCP(
         enable_dns_rebinding_protection=False,
     ),
 )
+
 
 def _haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
     r = 6371.0
