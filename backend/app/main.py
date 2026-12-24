@@ -14,6 +14,7 @@ from app.db import async_session_maker, engine
 from app.models import Base, Order, OrderStatusEnum, SecurityAuditLog
 from app.mcp_server import mcp, current_user_id
 from app.routers import eval_token, chat
+from app.routers import auth
 
 ORDER_FLOW = [
     OrderStatusEnum.PLACED,
@@ -75,6 +76,7 @@ async def mcp_auth_middleware(request: Request, call_next):
 
 
 # Routers
+app.include_router(auth.router)
 app.include_router(eval_token.router)
 app.include_router(chat.router)
 
