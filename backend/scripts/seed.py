@@ -2,6 +2,7 @@ import asyncio
 import json
 from pathlib import Path
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select
 from app.db import async_session_maker, engine
 from app.models import Base, Restaurant, Dish
 
@@ -16,6 +17,9 @@ async def seed():
     dishes_data = json.loads((DATA_DIR / "dishes.json").read_text(encoding="utf-8"))
 
     async with async_session_maker() as db:  # type: AsyncSession
+        # one query per table, then batched inserts (merge() was one round trip per row)
+        have_r = set((await db.scalars(select(Restaurant.id))).all())
+        have_d = set((await db.scalars(select(Dish.id))).all())
         for r in restaurants_data:
             obj = Restaurant(
                 id=r["id"],
@@ -30,7 +34,10 @@ async def seed():
                 is_open=bool(r.get("is_open", True)),
                 price_band=int(r.get("price_band", 2)),
             )
-            await db.merge(obj)
+            if obj.id not in have_r:
+                db.add(obj)
+
+        await db.flush()  # restaurants first (foreign key)
 
         for d in dishes_data:
             veg_type = str(d.get("veg_type", "veg")).lower()
@@ -48,7 +55,8 @@ async def seed():
                 prep_mins=int(d.get("prep_minutes", 15)),
                 rating=float(d.get("rating", 4.0)),
             )
-            await db.merge(obj)
+            if obj.id not in have_d:
+                db.add(obj)
 
         await db.commit()
     print(f"Seeded {len(restaurants_data)} restaurants and {len(dishes_data)} dishes.")
