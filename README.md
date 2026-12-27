@@ -41,9 +41,8 @@ flowchart LR
   X([Claude Desktop, Cursor,<br/>MCP Inspector]) -->|Bearer token| M
   subgraph S [the trust boundary]
     M[8 MCP tools] --> R{guardrails}
-    R --> D[(Neon Postgres<br/>(SQLite locally)<br/>120 restaurants · 3,000 dishes)]
+    R --> D[("Neon Postgres<br/>(SQLite locally)<br/>120 restaurants · 3,000 dishes")]
   end
-```
 
 `search_restaurants` · `get_menu` · `add_to_cart` · `view_cart` · `preview_order` · `place_order` · `track_order` · `cancel_order`
 
