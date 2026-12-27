@@ -239,7 +239,8 @@ async def add_to_cart(dish_id: str, quantity: int = 1) -> dict:
             return {"error": budget_err}
         # --- END NEW ---
 
-        if existing_items and not same_restaurant:
+        replaced = bool(existing_items) and not same_restaurant
+        if replaced:
             await db.execute(delete(CartItem).where(CartItem.user_id == user.id))
             existing_items = []
 
@@ -256,7 +257,10 @@ async def add_to_cart(dish_id: str, quantity: int = 1) -> dict:
             ))
 
         await db.commit()
-        return {"status": "added", "dish": dish.name, "quantity": quantity, "unit_price": dish.price}
+        result = {"status": "added", "dish": dish.name, "quantity": quantity, "unit_price": dish.price}
+        if replaced:
+            result["replaced_previous_cart"] = True  # one restaurant per cart
+        return result
 
 # 4. view_cart
 @mcp.tool()
