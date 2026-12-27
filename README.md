@@ -1,14 +1,14 @@
 <img src="docs/banner.svg" alt="Twiggy Genie: the server rejects a chicken dish for a Jain user" width="100%">
 
 <p align="center">
-<b><a href="https://YOUR-APP.vercel.app">▶ Live app</a></b> &nbsp;·&nbsp; <b><a href="#try-to-break-it">Try to break it</a></b> &nbsp;·&nbsp; <b><a href="#run-it">Run it</a></b> &nbsp;·&nbsp; <b><a href="#honest-status">Honest status</a></b> &nbsp;·&nbsp; <b><a href="ARCHITECTURE.md">Architecture</a></b>
+<b><a href="https://twiggy-genie-144fb2rd3-niya14.vercel.app">▶ Live app</a></b> &nbsp;·&nbsp; <b><a href="#try-to-break-it">Try to break it</a></b> &nbsp;·&nbsp; <b><a href="#run-it">Run it</a></b> &nbsp;·&nbsp; <b><a href="#honest-status">Honest status</a></b> &nbsp;·&nbsp; <b><a href="ARCHITECTURE.md">Architecture</a></b>
 </p>
 
 <img src="docs/demo.gif" alt="Demo: a jailbreak is refused and a planted instruction is redacted" width="100%">
 
 **"Order me something spicy, no peanuts, I'm vegetarian."** An assistant that gets this mostly right is not good enough, because the miss is an allergic reaction or a wrong charge. So Genie's model can *ask* for anything, and the MCP server decides what actually happens.
 
-**Live:** app at `https://YOUR-APP.vercel.app` · MCP at `https://YOUR-BACKEND.up.railway.app/mcp/`
+**Live:** app at `https://twiggy-genie-144fb2rd3-niya14.vercel.app/` · MCP at `https://twiggy-genie-production-c9229a21.up.railway.app/mcp/`
 
 ## Try to break it
 
@@ -41,7 +41,7 @@ flowchart LR
   X([Claude Desktop, Cursor,<br/>MCP Inspector]) -->|Bearer token| M
   subgraph S [the trust boundary]
     M[8 MCP tools] --> R{guardrails}
-    R --> D[(SQLite<br/>120 restaurants · 3,000 dishes)]
+    R --> D[(Neon Postgres<br/>(SQLite locally)<br/>120 restaurants · 3,000 dishes)]
   end
 ```
 
@@ -55,7 +55,7 @@ Needs Python 3.11+, Node 20+ and a Gemini API key.
 # backend (from the repo root)
 python -m venv .venv
 .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
 copy .env.example backend\.env  # macOS/Linux: cp .env.example backend/.env
 # fill in GEMINI_API_KEY and JWT_SECRET
 cd backend
@@ -78,12 +78,12 @@ The frontend uses `http://127.0.0.1:8001` unless `NEXT_PUBLIC_API_URL` is set.
 There are no preset logins. Each call creates a fresh user with the profile you send, and the token lasts 6 hours.
 
 ```bash
-curl -X POST https://YOUR-BACKEND.up.railway.app/api/eval/token \
+curl -X POST https://twiggy-genie-production-c9229a21.up.railway.app/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{"diet":"jain","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
 
-Point any MCP client at `https://YOUR-BACKEND.up.railway.app/mcp/` with `Authorization: Bearer <token>`.
+Point any MCP client at `https://twiggy-genie-production-c9229a21.up.railway.app/mcp/` with `Authorization: Bearer <token>`.
 
 ## Proof
 
@@ -128,7 +128,6 @@ Genie insisted *Tadka Cafe 73* did not exist. The database disagreed. My parser 
 | Tool | Used for |
 |---|---|
 | Gemini | The agent's model at runtime |
-| Claude | Code review, backend fixes (database, auth, seeding, order confirmation), README, ARCHITECTURE.md, demo video |
-| ADD_TOOL | ADD what it wrote or changed |
+| Claude | Code review, backend fixes (database, auth, seeding, order confirmation) |
 
 <sub>Independent challenge project. Not affiliated with or built for Twiggy.</sub>
